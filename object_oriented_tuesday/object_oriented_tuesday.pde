@@ -11,6 +11,7 @@ boolean downOn = false;
 String gameState;
 
 Ball ball;
+ArrayList<Wall> walls;   // 벽들을 저장할 리스트
 
 void setup() {
   size(700, 500);
@@ -29,16 +30,57 @@ void setup() {
   BtnDownY = 450;
 
   ball = new Ball();
+
+  // 벽 리스트 만들기
+  walls = new ArrayList<Wall>();
+
+  // 벽 추가하기
+  walls.add(new Wall(0,0, 40, 60));
+  walls.add(new Wall(80, 0, 80, 60));
+  walls.add(new Wall(200, 0, 120, 60));
+  walls.add(new Wall(360, 0 , 120, 60));
+  walls.add(new Wall(520, 0, 80, 60));
+  walls.add(new Wall(640, 0, 80, 60));
+  
+  walls.add(new Wall(0,100, 100, 60));
+  walls.add(new Wall(140, 100, 60, 60));
+  walls.add(new Wall(240, 100, 100, 60));
+  walls.add(new Wall(380, 100 , 80, 60));
+  walls.add(new Wall(500, 100, 120, 60));
+  walls.add(new Wall(660, 100, 80, 60));
+  
+  walls.add(new Wall(0,200, 60, 60));
+  walls.add(new Wall(100, 200, 120, 60));
+  walls.add(new Wall(260, 200, 40, 60));
+  walls.add(new Wall(340, 200 , 160, 60));
+  walls.add(new Wall(540, 200, 120, 60));
+  
+  walls.add(new Wall(0,300, 40, 60));
+  walls.add(new Wall(80, 300, 80, 60));
+  walls.add(new Wall(200, 300, 120, 60));
+  walls.add(new Wall(360, 300 , 120, 60));
+  walls.add(new Wall(520, 300, 80, 60));
+  walls.add(new Wall(640, 300, 80, 60));
+  
+  walls.add(new Wall(210,400, 50, 60));
+  walls.add(new Wall(300, 400 , 100, 60));
+  walls.add(new Wall(440, 400, 120, 60));
+  walls.add(new Wall(600, 400, 100, 60));
+  
+  walls.add(new Wall(0, 380, 170, 10));
+  walls.add(new Wall(160, 380, 10, 120));
+  
+;
 }
 
 void draw() {
   background(220);
 
-  if (gameState==("START")) {
+  if (gameState == "START") {
     startGame();
-  } else if (gameState==("PLAY")) {
+  } else if (gameState == "PLAY") {
     playGame();
-  } else if (gameState==("END")) {
+  } else if (gameState == "END") {
     endGame();
   }
 }
@@ -56,19 +98,27 @@ void startGame() {
 
 void playGame() {
 
- if (leftOn) {
-  ball.moveLeft();
-}
-if (rightOn) {
-  ball.moveRight();
-}
-if (upOn) {
-  ball.moveUp();
-}
-if (downOn) {
-  ball.moveDown();
-}
+  if (leftOn) {
+    ball.moveLeft();
+  }
+  if (rightOn) {
+    ball.moveRight();
+  }
+  if (upOn) {
+    ball.moveUp();
+  }
+  if (downOn) {
+    ball.moveDown();
+  }
+
   ball.stayInBounds();
+
+  // 벽 먼저 그리기
+  for (Wall w : walls) {
+    w.display();
+  }
+
+  // 공 그리기
   ball.display();
 
   // 버튼 그리기
@@ -107,7 +157,7 @@ void endGame() {
 }
 
 void mousePressed() {
-  if (gameState==("PLAY")) {
+  if (gameState == "PLAY") {
     if (mouseX > BtnLeftX && mouseX < BtnLeftX + 40 && mouseY > BtnLeftY && mouseY < BtnLeftY + 40) {
       leftOn = true;
     }

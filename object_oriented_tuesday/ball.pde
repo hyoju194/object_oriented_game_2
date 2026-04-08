@@ -4,7 +4,7 @@ class Ball {
   float speed;
 
   Ball() {
-    position = new PVector(width/2, height/2);
+    position = new PVector(400,480);
     size = 20;
     speed = 3;
   }
