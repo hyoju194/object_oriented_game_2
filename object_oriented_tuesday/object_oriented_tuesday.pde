@@ -11,7 +11,7 @@ boolean downOn = false;
 String gameState;
 
 Ball ball;
-ArrayList<Wall> walls;   // 벽들을 저장할 리스트
+ArrayList<Wall> walls;   // List to store walls
 
 void setup() {
   size(700, 500);
@@ -31,10 +31,10 @@ void setup() {
 
   ball = new Ball();
 
-  // 벽 리스트 만들기
+// Create wall list
   walls = new ArrayList<Wall>();
 
-  // 벽 추가하기
+  // Create wall
   walls.add(new Wall(0,0, 40, 60));
   walls.add(new Wall(80, 0, 80, 60));
   walls.add(new Wall(200, 0, 120, 60));
@@ -110,24 +110,23 @@ void playGame() {
   if (downOn) {
     ball.moveDown();
   }
-
+// ball do not go outside of screen
   ball.stayInBounds();
-
-  // 벽 먼저 그리기
+//draw wall
   for (Wall w : walls) {
     w.display();
   }
-
-  // 공 그리기
+// draw ball
   ball.display();
   
+  // collision
   for (Wall w : walls) {
   if (ball.hitWall(w)) {
     gameState = "END";
   }
 }
 
-  // 버튼 그리기
+  // draw button
   if (leftOn) fill(255);
   else fill(150);
   rect(BtnLeftX, BtnLeftY, 40, 40);
@@ -144,7 +143,7 @@ void playGame() {
   else fill(150);
   rect(BtnDownX, BtnDownY, 40, 40);
 
-  // 화살표 그리기
+  // draw arrow
   fill(0);
   rect(30, 465, 15, 10);
   triangle(30, 460, 20, 470, 30, 480);
@@ -160,7 +159,23 @@ void playGame() {
 }
 
 void endGame() {
-  
+  background(0);
+
+  textAlign(CENTER);
+  fill(255, 0, 0);
+  textSize(40);
+  text("GAME OVER. Click Here to Restart", width/2, height/2 + 30);
+
+  float boxX = width/2 - 150;
+  float boxY = height/2;
+  float boxW = 300;
+  float boxH = 40;
+
+  // click letter to restart
+  if (mousePressed && mouseX > boxX && mouseX < boxX + boxW && mouseY > boxY && mouseY < boxY + boxH) {
+    ball = new Ball();
+    gameState = "PLAY";
+  }
 }
 
 void mousePressed() {
