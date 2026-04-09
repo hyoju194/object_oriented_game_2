@@ -120,6 +120,12 @@ void playGame() {
 
   // 공 그리기
   ball.display();
+  
+  for (Wall w : walls) {
+  if (ball.hitWall(w)) {
+    gameState = "END";
+  }
+}
 
   // 버튼 그리기
   if (leftOn) fill(255);
@@ -154,6 +160,7 @@ void playGame() {
 }
 
 void endGame() {
+  
 }
 
 void mousePressed() {

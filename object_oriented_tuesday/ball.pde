@@ -44,4 +44,10 @@ void moveDown() {
       position.y = height - size;
     }
   }
+  boolean hitWall(Wall w) {
+  if (position.x >= w.x && position.x <= w.x + w.w && position.y >= w.y && position.y <= w.y + w.h) {
+    return true;
+  }
+  return false;
+}
 }
